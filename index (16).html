@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Кыргызский международный университет «Ала-Тоо» — образование, наука и международные возможности.">
+  <title>Университет «Ала-Тоо»</title>
+  <style>
+    :root{--navy:#102b4e;--navy2:#173e68;--gold:#d5ad59;--ink:#243247;--muted:#68778b;--light:#f4f7fb;--white:#fff;--shadow:0 14px 40px rgba(16,43,78,.10)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:Inter,Arial,sans-serif;color:var(--ink);line-height:1.65;background:#fff}
+    a{color:inherit;text-decoration:none}
+    img{display:block;width:100%;object-fit:cover}
+    .container{width:min(1160px,92%);margin:auto}
+    .topline{background:#0b2039;color:#dce6f2;font-size:13px;padding:8px 0}
+    .topline .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);box-shadow:0 3px 18px rgba(10,30,55,.08)}
+    .navwrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:220px}
+    .logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--navy),#285887);display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;border:2px solid var(--gold)}
+    .brand strong{display:block;color:var(--navy);font-size:15px;line-height:1.2}
+    .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.3px;margin-top:4px}
+    nav{display:flex;align-items:center;gap:18px}
+    nav a{font-size:12px;font-weight:700;color:#34445a;transition:.2s}
+    nav a:hover,nav a.active{color:#b1842f}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:7px;padding:12px 19px;background:var(--gold);color:#172b42;font-weight:800;font-size:13px;cursor:pointer;transition:.2s}
+    .nav-cta:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+    .menu-btn{display:none;border:0;background:var(--navy);color:#fff;border-radius:7px;padding:10px 13px;font-size:20px}
+    .hero{min-height:590px;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(7,25,47,.88),rgba(7,25,47,.52),rgba(7,25,47,.12)),url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=2000&q=85') center/cover}
+    .hero-content{padding:100px 0;max-width:680px}
+    .eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;margin-bottom:16px}
+    h1{font-size:clamp(38px,6vw,68px);line-height:1.08;letter-spacing:-1.8px;margin-bottom:22px}
+    .hero p{font-size:18px;color:#e5edf6;max-width:590px;margin-bottom:30px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+    .btn-outline{display:inline-flex;align-items:center;justify-content:center;padding:11px 19px;border:1px solid rgba(255,255,255,.75);border-radius:7px;color:#fff;font-weight:700;font-size:13px}
+    section{padding:88px 0}
+    .section-head{max-width:690px;margin-bottom:38px}
+    .kicker{color:#b1842f;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+    h2{font-size:clamp(28px,4vw,42px);line-height:1.2;color:var(--navy);margin-bottom:13px;letter-spacing:-.7px}
+    .section-head p,.muted{color:var(--muted)}
+    .grid{display:grid;gap:24px}
+    .about-grid{grid-template-columns:1fr 1fr;align-items:center;gap:55px}
+    .about-photo{height:420px;border-radius:16px;box-shadow:var(--shadow)}
+    .about-copy p{color:var(--muted);margin:15px 0}
+    .checklist{list-style:none;margin:22px 0;display:grid;gap:10px}
+    .checklist li:before{content:"✓";color:#b1842f;font-weight:900;margin-right:10px}
+    .stats{background:var(--navy);color:#fff;padding:42px 0}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+    .stat strong{display:block;font-size:34px;color:var(--gold);line-height:1.2}
+    .stat span{font-size:13px;color:#d9e3ef}
+    .cards-3{grid-template-columns:repeat(3,1fr)}
+    .card{background:#fff;border-radius:13px;overflow:hidden;box-shadow:var(--shadow);transition:.25s}
+    .card:hover{transform:translateY(-5px)}
+    .card img{height:210px}
+    .card-body{padding:22px}
+    .card h3{color:var(--navy);font-size:19px;margin-bottom:9px}
+    .card p{color:var(--muted);font-size:14px}
+    .text-link{display:inline-block;color:#a77a28;font-weight:800;font-size:13px;margin-top:15px}
+    .soft{background:var(--light)}
+    .leader-grid{grid-template-columns:300px 1fr;align-items:center;gap:42px}
+    .leader-photo{height:350px;border-radius:14px}
+    .quote{font-size:19px;color:#526176;margin:15px 0 20px}
+    .person{color:var(--navy);font-weight:800}
+    .faculty-grid{grid-template-columns:repeat(3,1fr)}
+    .faculty-card{position:relative;min-height:280px;border-radius:13px;overflow:hidden;color:#fff}
+    .faculty-card img{position:absolute;inset:0;height:100%;transition:.4s}
+    .faculty-card:hover img{transform:scale(1.06)}
+    .faculty-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,24,45,.92),rgba(7,24,45,.05))}
+    .faculty-info{position:absolute;z-index:1;bottom:0;padding:23px}
+    .faculty-info h3{font-size:19px;margin-bottom:6px}
+    .faculty-info p{font-size:13px;color:#dce6f1}
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .step{padding:24px;border:1px solid #e3e9f0;border-radius:12px;background:#fff}
+    .step-num{width:38px;height:38px;border-radius:50%;background:#f5ebd5;color:#91691f;display:grid;place-items:center;font-weight:900;margin-bottom:15px}
+    .step h3{color:var(--navy);margin-bottom:8px}
+    .step p{font-size:14px;color:var(--muted)}
+    .table-wrap{overflow-x:auto;background:#fff;border-radius:12px;box-shadow:var(--shadow)}
+    table{border-collapse:collapse;width:100%;min-width:650px}
+    th,td{text-align:left;padding:15px 18px;border-bottom:1px solid #e9edf2;font-size:14px}
+    th{background:var(--navy);color:#fff}
+    tr:last-child td{border-bottom:0}
+    .news-grid{grid-template-columns:repeat(3,1fr)}
+    .news-card img{height:190px}
+    .date{font-size:12px;color:#a77a28;font-weight:800;margin-bottom:7px}
+    .management-grid{grid-template-columns:repeat(4,1fr)}
+    .manager img{height:230px}
+    .manager .card-body{padding:17px}
+    .manager h3{font-size:16px}
+    .manager p{font-size:12px}
+    .contact-grid{grid-template-columns:.9fr 1.1fr;gap:35px}
+    .contact-box{background:var(--navy);color:#fff;padding:30px;border-radius:14px}
+    .contact-box h3{font-size:22px;margin-bottom:18px}
+    .contact-item{margin:17px 0;color:#dce6f1;font-size:14px}
+    form{background:#fff;padding:28px;border-radius:14px;box-shadow:var(--shadow)}
+    label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:12px 0 6px}
+    input,select,textarea{width:100%;padding:12px 13px;border:1px solid #dce3eb;border-radius:7px;font:inherit;font-size:14px;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:#b1842f}
+    textarea{min-height:120px;resize:vertical}
+    form .btn{margin-top:17px;width:100%}
+    .notice{display:none;margin-top:13px;padding:12px;border-radius:7px;background:#e8f5ed;color:#21633b;font-size:14px}
+    .faq{display:grid;gap:12px}
+    details{background:#fff;border:1px solid #e5eaf0;border-radius:9px;padding:17px 20px}
+    summary{font-weight:800;color:var(--navy);cursor:pointer}
+    details p{color:var(--muted);font-size:14px;margin-top:10px}
+    footer{background:#091d34;color:#d7e1ed;padding:48px 0 20px}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
+    footer h3,footer h4{color:#fff;margin-bottom:14px}
+    footer p,footer a{font-size:13px;color:#bdcad9}
+    .footer-links{display:grid;gap:8px}
+    .copyright{border-top:1px solid rgba(255,255,255,.13);margin-top:35px;padding-top:17px;font-size:12px;color:#8fa2b8}
+    .tag{display:inline-block;padding:5px 10px;background:#f5ebd5;color:#8c671f;border-radius:30px;font-size:11px;font-weight:800;margin-bottom:10px}
+    @media(max-width:1000px){nav{gap:10px}nav a{font-size:11px}.nav-cta{display:none}.management-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:760px){
+      .topline .container{justify-content:center;text-align:center}
+      .navwrap{min-height:68px}.menu-btn{display:block}
+      nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;padding:18px 5%;box-shadow:0 12px 18px rgba(0,0,0,.1);align-items:stretch;flex-direction:column;gap:0}
+      nav.open{display:flex}nav a{font-size:14px;padding:10px 0;border-bottom:1px solid #edf0f4}
+      .hero{min-height:540px}.hero-content{padding:75px 0}.hero p{font-size:16px}
+      section{padding:65px 0}.about-grid,.leader-grid,.contact-grid{grid-template-columns:1fr}
+      .about-photo{height:290px}.stats-grid{grid-template-columns:repeat(2,1fr);row-gap:28px}
+      .cards-3,.faculty-grid,.news-grid,.steps{grid-template-columns:1fr}
+      .faculty-card{min-height:250px}.management-grid{grid-template-columns:repeat(2,1fr)}
+      .leader-photo{height:300px;max-width:320px}.footer-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:420px){.management-grid{grid-template-columns:1fr}.manager img{height:280px}.brand{min-width:0}.brand strong{font-size:13px}}
+  </style>
+</head>
+<body>
+  <div class="topline"><div class="container"><span>Кыргызская Республика · г. Бишкек</span><span>Приёмная комиссия: +996 (312) 55-00-00 · info@alatoo-university.example</span></div></div>
+  <header>
+    <div class="container navwrap">
+      <a class="brand" href="#home"><span class="logo">А</span><span><strong>УНИВЕРСИТЕТ «АЛА-ТОО»</strong><small>ЗНАНИЯ · ВОЗМОЖНОСТИ · БУДУЩЕЕ</small></span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
+      <nav id="mainNav">
+        <a href="#home">Главная</a><a href="#about">Об университете</a><a href="#management">Руководство</a><a href="#faculties">Факультеты</a><a href="#applicants">Абитуриенту</a><a href="#students">Студенту</a><a href="#science">Наука</a><a href="#international">Международное</a><a href="#news">Новости</a><a href="#contacts">Контакты</a>
+      </nav>
+      <a class="nav-cta" href="#applicants">Поступить</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="eyebrow">Кыргызский международный университет</div>
+        <h1>Образование,<br>открывающее возможности</h1>
+        <p>Создаём среду, в которой знания превращаются в профессиональные навыки, смелые идеи и уверенное будущее.</p>
+        <div class="hero-actions"><a class="btn" href="#applicants">Поступить в университет</a><a class="btn-outline" href="#about">Узнать о нас</a></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container grid about-grid">
+        <img class="about-photo" src="https://images.unsplash.com/photo-1564981797816-1043664bf78d?auto=format&fit=crop&w=1100&q=85" alt="Современный университетский кампус">
+        <div class="about-copy">
+          <div class="kicker">Добро пожаловать</div><h2>Университет, где начинается ваше будущее</h2>
+          <p>Кыргызский международный университет «Ала-Тоо» — вымышленное современное образовательное учреждение, созданное для демонстрации возможностей университетского веб-портала.</p>
+          <p>Наша учебная модель объединяет академические знания, практические проекты, цифровые технологии и международный обмен опытом.</p>
+          <ul class="checklist"><li>Практико-ориентированное обучение</li><li>Современные учебные пространства</li><li>Научные и студенческие инициативы</li><li>Международные образовательные возможности</li></ul>
+          <a class="text-link" href="#faculties">Изучить факультеты →</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats"><div class="container stats-grid">
+      <div class="stat"><strong>6</strong><span>факультетов</span></div><div class="stat"><strong>4 500+</strong><span>студентов</span></div><div class="stat"><strong>180+</strong><span>преподавателей</span></div><div class="stat"><strong>20+</strong><span>партнёрских программ</span></div>
+    </div></div>
+
+    <section class="soft" id="management">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Руководство</div><h2>Слово ректора</h2><p>Команда университета поддерживает стремление студентов к знаниям, развитию и профессиональному росту.</p></div>
+        <div class="grid leader-grid">
+          <img class="leader-photo" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=700&q=85" alt="Демонстрационный портрет ректора">
+          <div><span class="tag">Приветствие</span><p class="quote">«Университет — это не только аудитории и учебники. Это сообщество людей, которые задают вопросы, ищут решения и каждый день создают своё будущее. Желаю каждому студенту смелости мечтать и настойчивости достигать поставленных целей».</p><div class="person">Данияр Асанов</div><div class="muted">Ректор университета · вымышленный персонаж</div></div>
+        </div>
+        <div class="grid management-grid" style="margin-top:35px">
+          <article class="card manager"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80" alt="Демонстрационный портрет проректора"><div class="card-body"><h3>Айгуль Токтосунова</h3><p>Первый проректор</p></div></article>
+          <article class="card manager"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80" alt="Демонстрационный портрет проректора"><div class="card-body"><h3>Руслан Беков</h3><p>Проректор по учебной работе</p></div></article>
+          <article class="card manager"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=600&q=80" alt="Демонстрационный портрет сотрудника"><div class="card-body"><h3>Мээрим Садыкова</h3><p>Проректор по науке</p></div></article>
+          <article class="card manager"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80" alt="Демонстрационный портрет проректора"><div class="card-body"><h3>Эмир Касымов</h3><p>Проректор по международным связям</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faculties">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Образовательные направления</div><h2>Наши факультеты</h2><p>Выберите направление, которое соответствует вашим интересам и профессиональным целям.</p></div>
+        <div class="grid faculty-grid">
+          <article class="faculty-card"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Экономика и бизнес"><div class="faculty-info"><h3>Экономики и бизнеса</h3><p>Кафедры: экономика, менеджмент, финансы и учёт.</p></div></article>
+          <article class="faculty-card"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Информационные технологии"><div class="faculty-info"><h3>Информационных технологий</h3><p>Кафедры: программная инженерия, информационные системы.</p></div></article>
+          <article class="faculty-card"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80" alt="Международные отношения"><div class="faculty-info"><h3>Международных отношений</h3><p>Кафедры: дипломатия, международная экономика.</p></div></article>
+          <article class="faculty-card"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" alt="Педагогика"><div class="faculty-info"><h3>Педагогики</h3><p>Кафедры: педагогика, психология и методика обучения.</p></div></article>
+          <article class="faculty-card"><img src="https://images.unsplash.com/photo-1543269865-cbf427effachel?auto=format&fit=crop&w=800&q=80" alt="Иностранные языки"><div class="faculty-info"><h3>Иностранных языков</h3><p>Кафедры: английский язык, восточные языки, перевод.</p></div></article>
+          <article class="faculty-card"><img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80" alt="Инженерия и технологии"><div class="faculty-info"><h3>Инженерии и технологий</h3><p>Кафедры: инженерные системы, автоматизация.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="applicants">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Будущим студентам</div><h2>Поступление — просто и понятно</h2><p>Познакомьтесь с основными этапами поступления в университет. Все сведения на этой демонстрационной странице являются условными.</p></div>
+        <div class="grid steps">
+          <div class="step"><div class="step-num">01</div><h3>Выберите направление</h3><p>Ознакомьтесь с факультетами и выберите интересующую специальность.</p></div>
+          <div class="step"><div class="step-num">02</div><h3>Подготовьте документы</h3><p>Подготовьте документ об образовании, удостоверение личности и фотографии.</p></div>
+          <div class="step"><div class="step-num">03</div><h3>Свяжитесь с комиссией</h3><p>Оставьте заявку, чтобы получить консультацию по условной процедуре приёма.</p></div>
+        </div>
+        <div class="grid about-grid" style="margin-top:38px">
+          <div><h3 style="color:var(--navy);font-size:23px;margin-bottom:12px">Популярные направления</h3><ul class="checklist"><li>Экономика и финансы</li><li>Программная инженерия</li><li>Международные отношения</li><li>Педагогика и психология</li><li>Переводческое дело</li></ul><a class="btn" href="#contacts">Оставить заявку</a></div>
+          <img class="about-photo" style="height:300px" src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80" alt="Студенты на территории университета">
+        </div>
+      </div>
+    </section>
+
+    <section id="students">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Студенческая жизнь</div><h2>Всё необходимое для учёбы</h2><p>Информационный раздел для студентов университета.</p></div>
+        <div class="grid about-grid">
+          <div><h3 style="color:var(--navy);margin-bottom:15px">Демонстрационное расписание</h3><div class="table-wrap"><table><thead><tr><th>День</th><th>Время</th><th>Предмет</th><th>Аудитория</th></tr></thead><tbody><tr><td>Понедельник</td><td>09:00</td><td>Микроэкономика</td><td>204</td></tr><tr><td>Вторник</td><td>10:30</td><td>Информатика</td><td>312</td></tr><tr><td>Среда</td><td>09:00</td><td>Английский язык</td><td>118</td></tr><tr><td>Четверг</td><td>12:00</td><td>Менеджмент</td><td>205</td></tr><tr><td>Пятница</td><td>10:30</td><td>Математика</td><td>301</td></tr></tbody></table></div></div>
+          <img class="about-photo" style="height:340px" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80" alt="Студенты вместе занимаются">
+        </div>
+        <div class="grid cards-3" style="margin-top:30px">
+          <article class="card"><img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80" alt="Библиотека"><div class="card-body"><h3>Библиотека</h3><p>Учебная литература, электронные ресурсы и пространство для самостоятельной работы.</p></div></article>
+          <article class="card"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Компьютерный класс"><div class="card-body"><h3>Цифровые ресурсы</h3><p>Материалы занятий, практические задания и полезные образовательные ссылки.</p></div></article>
+          <article class="card"><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=80" alt="Студенческое мероприятие"><div class="card-body"><h3>Студенческая жизнь</h3><p>Клубы по интересам, волонтёрство, спорт и творческие мероприятия.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="science">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Исследования и открытия</div><h2>Наука и инновации</h2><p>Развиваем исследовательское мышление и поддерживаем инициативы студентов и преподавателей.</p></div>
+        <div class="grid cards-3">
+          <article class="card"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80" alt="Научная лаборатория"><div class="card-body"><span class="tag">Исследования</span><h3>Современные лаборатории</h3><p>Учебные и исследовательские проекты в области технологий и естественных наук.</p></div></article>
+          <article class="card"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80" alt="Научная конференция"><div class="card-body"><span class="tag">Конференции</span><h3>Научный диалог</h3><p>Демонстрационные конференции, дискуссии и обмен исследовательским опытом.</p></div></article>
+          <article class="card"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80" alt="Работа над проектом"><div class="card-body"><span class="tag">Проекты</span><h3>Молодые исследователи</h3><p>Поддержка студенческих идей, командной работы и прикладных разработок.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="international">
+      <div class="container grid about-grid">
+        <img class="about-photo" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1000&q=85" alt="Международная студенческая команда">
+        <div><div class="kicker">Открытый миру</div><h2>Международное сотрудничество</h2><p class="muted">Университетская модель предполагает развитие академических связей, совместных проектов и культурного обмена.</p><ul class="checklist"><li>Программы академической мобильности</li><li>Совместные образовательные проекты</li><li>Международные конференции</li><li>Языковые и культурные мероприятия</li></ul><p class="muted" style="font-size:13px">Названия партнёрских организаций и программы на этой странице являются демонстрационными.</p></div>
+      </div>
+    </section>
+
+    <section class="soft" id="news">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Будьте в курсе</div><h2>Новости и объявления</h2><p>Последние события университетской жизни. Новости являются вымышленными и предназначены для демонстрации сайта.</p></div>
+        <div class="grid news-grid" id="newsGrid">
+          <article class="card news-card" data-category="events"><img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80" alt="День открытых дверей"><div class="card-body"><div class="date">15 сентября 2026 · События</div><h3>День открытых дверей</h3><p>Будущие студенты познакомились с факультетами, преподавателями и кампусом.</p></div></article>
+          <article class="card news-card" data-category="science"><img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=80" alt="Конференция"><div class="card-body"><div class="date">02 октября 2026 · Наука</div><h3>Студенческая научная конференция</h3><p>Участники представили исследовательские идеи и обсудили новые проекты.</p></div></article>
+          <article class="card news-card" data-category="events"><img src="https://images.unsplash.com/photo-1517457373958-b7!d1f3f8e9?auto=format&fit=crop&w=800&q=80" alt="Студенческий фестиваль"><div class="card-body"><div class="date">20 октября 2026 · События</div><h3>Фестиваль студенческих талантов</h3><p>Творческие коллективы подготовили музыкальную и культурную программу.</p></div></article>
+          <article class="card news-card" data-category="sport"><img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=800&q=80" alt="Спортивные соревнования"><div class="card-body"><div class="date">05 ноября 2026 · Спорт</div><h3>Университетский спортивный день</h3><p>Студенты приняли участие в дружеских командных соревнованиях.</p></div></article>
+          <article class="card news-card" data-category="international"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80" alt="Международная встреча"><div class="card-body"><div class="date">18 ноября 2026 · Международное</div><h3>Встреча международного клуба</h3><p>Студенты обменялись опытом и рассказали о культурных традициях.</p></div></article>
+          <article class="card news-card" data-category="science"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Цифровой проект"><div class="card-body"><div class="date">01 декабря 2026 · Наука</div><h3>Конкурс цифровых проектов</h3><p>Команды представили прототипы цифровых решений для повседневных задач.</p></div></article>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:25px"><input id="newsSearch" style="max-width:280px" type="search" placeholder="Поиск по новостям…"><select id="newsFilter" style="max-width:220px"><option value="all">Все категории</option><option value="events">События</option><option value="science">Наука</option><option value="sport">Спорт</option><option value="international">Международное</option></select></div>
+        <p id="noNews" class="muted" style="display:none;margin-top:15px">По вашему запросу новости не найдены.</p>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Свяжитесь с нами</div><h2>Контакты университета</h2><p>Задайте вопрос или оставьте заявку. Форма работает в демонстрационном режиме и не отправляет данные на сервер.</p></div>
+        <div class="grid contact-grid">
+          <div class="contact-box"><h3>Мы на связи</h3><div class="contact-item">📍 <strong>Адрес:</strong><br>Кыргызская Республика, г. Бишкек</div><div class="contact-item">☎ <strong>Телефон:</strong><br>+996 (312) 55-00-00</div><div class="contact-item">✉ <strong>Электронная почта:</strong><br>info@alatoo-university.example</div><div class="contact-item">◷ <strong>Время работы:</strong><br>Понедельник – пятница, 09:00–17:00</div><div class="contact-item">ⓘ <strong>Примечание:</strong><br>Все контактные данные вымышленные.</div></div>
+          <form id="contactForm">
+            <h3 style="color:var(--navy);font-size:22px">Форма обратной связи</h3>
+            <label for="name">Ваше имя</label><input id="name" name="name" required placeholder="Введите имя">
+            <label for="email">Электронная почта</label><input id="email" name="email" type="email" required placeholder="example@mail.com">
+            <label for="subject">Тема обращения</label><select id="subject" name="subject"><option>Вопрос о поступлении</option><option>Вопрос для студента</option><option>Сотрудничество</option><option>Другое</option></select>
+            <label for="message">Сообщение</label><textarea id="message" name="message" required placeholder="Напишите ваше сообщение..."></textarea>
+            <button class="btn" type="submit">Отправить сообщение</button><div class="notice" id="formNotice" role="status">Спасибо! Демонстрационная форма заполнена успешно. Данные никуда не отправлялись.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="faq">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Полезная информация</div><h2>Часто задаваемые вопросы</h2></div>
+        <div class="faq">
+          <details><summary>Как узнать о направлениях обучения?</summary><p>Посмотрите раздел «Факультеты» или оставьте вопрос через форму обратной связи.</p></details>
+          <details><summary>Где посмотреть расписание?</summary><p>Демонстрационный пример расписания размещён в разделе «Студенту».</p></details>
+          <details><summary>Можно ли подать заявку онлайн?</summary><p>На этом учебном сайте форма показывает пример интерфейса и не передаёт персональные данные.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><h3>Университет «Ала-Тоо»</h3><p>Демонстрационный сайт вымышленного университета, созданный в учебных целях. Все имена, цифры, контакты и события условные.</p></div>
+        <div><h4>Разделы</h4><div class="footer-links"><a href="#about">Об университете</a><a href="#faculties">Факультеты</a><a href="#applicants">Абитуриенту</a><a href="#news">Новости</a></div></div>
+        <div><h4>Контакты</h4><div class="footer-links"><a href="#contacts">г. Бишкек, Кыргызстан</a><a href="mailto:info@alatoo-university.example">info@alatoo-university.example</a><a href="#contacts">+996 (312) 55-00-00</a></div></div>
+      </div>
+      <div class="copyright">© 2026 Кыргызский международный университет «Ала-Тоо». Учебный демонстрационный проект.</div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const mainNav=document.getElementById('mainNav');
+    menuBtn.addEventListener('click',()=>mainNav.classList.toggle('open'));
+    mainNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>mainNav.classList.remove('open')));
+
+    const form=document.getElementById('contactForm');
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      document.getElementById('formNotice').style.display='block';
+      form.reset();
+    });
+
+    const search=document.getElementById('newsSearch');
+    const filter=document.getElementById('newsFilter');
+    const newsCards=[...document.querySelectorAll('.news-card')];
+    function filterNews(){
+      const term=search.value.toLowerCase().trim();
+      const category=filter.value;
+      let visible=0;
+      newsCards.forEach(card=>{
+        const matchesText=card.innerText.toLowerCase().includes(term);
+        const matchesCategory=category==='all'||card.dataset.category===category;
+        const show=matchesText&&matchesCategory;
+        card.style.display=show?'':'none';
+        if(show) visible++;
+      });
+      document.getElementById('noNews').style.display=visible?'none':'block';
+    }
+    search.addEventListener('input',filterNews);
+    filter.addEventListener('change',filterNews);
+
+    const sections=[...document.querySelectorAll('main section[id]')];
+    const navLinks=[...mainNav.querySelectorAll('a')];
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
+        }
+      });
+    },{rootMargin:'-35% 0px -55% 0px'});
+    sections.forEach(section=>observer.observe(section));
+  </script>
+</body>
+</html>
